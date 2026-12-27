@@ -1,6 +1,7 @@
 {
   "name": "felix-homelab",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": { "node": ">=24.22.1 <25" },

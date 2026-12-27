@@ -179,3 +179,9 @@ ssh -N -L 13001:127.0.0.1:3001 -L 13190:127.0.0.1:3190 <homelab-host>
 - **Fail-closed 源站鉴权**：源站接口拒绝缺失、过期或 Audience 不匹配的 Cloudflare Access JWT，不同管理应用之间不复用同一 Audience。
 - **最小公开暴露面**：公开状态接口仅返回聚合可用性与公开公告，不暴露主机资源、内部端口、发布记录或上游报错细节。
 - **先验收再发布**：在 `feat/...` 或 `fix/...` 分支修改并通过 `sh scripts/verify-release.sh`，升级依赖时在 [`versions.json`](versions.json) 显式更新哈希，仅部署已合并且通过验证的提交。
+
+---
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。

@@ -179,3 +179,9 @@ Each service ships with its own Compose manifest and migration guide under `infr
 - **Fail-closed origin auth**: Origin endpoints reject missing, expired, or mismatched-audience Cloudflare Access JWTs and never share a single audience across unrelated management apps.
 - **Minimal public surface**: Public status endpoints expose only aggregate availability and public notices—never host metrics, internal ports, release records, or upstream errors.
 - **Verified releases only**: Make changes on `feat/...` or `fix/...` branches, run `sh scripts/verify-release.sh`, bump pinned checksums explicitly in [`versions.json`](versions.json), and deploy only merged, verified commits.
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
