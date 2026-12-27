@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <meta name="description" content="Felix HomeLab 私有运维门户。">
+  <meta name="robots" content="noindex, nofollow">
+  <title>运维门户 · Felix HomeLab</title>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <script type="module" src="/app.js?v=5"></script>
+</head>
+<body class="operations">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">F</span>Felix HomeLab</a>
+    <nav aria-label="主要导航">
+      <a aria-current="page" href="/"><span aria-hidden="true">⌂</span> 运维概览</a>
+      <a href="#trends-title"><span aria-hidden="true">∿</span> 资源趋势</a>
+      <a href="#release-title"><span aria-hidden="true">◫</span> 发布与备份</a>
+      <a href="#directory-title"><span aria-hidden="true">▦</span> 服务目录</a>
+    </nav>
+    <div class="sidebar-footer"><a href="https://status.homelab.example.com">公开状态 <span aria-hidden="true">↗</span></a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>控制台 <span aria-hidden="true">/</span> 概览</span><a href="https://status.homelab.example.com">公开状态 <span aria-hidden="true">↗</span></a></header>
+    <main id="main">
+      <header class="page-heading">
+        <h1>运维概览</h1>
+        <a href="https://status.homelab.example.com"><span id="home-health" class="badge" role="status">正在检查服务</span></a>
+      </header>
+      <section class="panel" aria-labelledby="resources-title">
+        <div class="panel-heading">
+          <h2 id="resources-title">服务器资源</h2>
+          <div class="heading-meta"><span id="updated">等待采样</span><span id="connection" class="badge" role="status">正在连接</span></div>
+        </div>
+        <div class="metrics">
+          <article><h3>CPU</h3><strong id="cpu">—</strong><progress id="cpu-bar" aria-label="CPU 使用率" max="100" value="0"></progress><small>全核心使用率</small></article>
+          <article><h3>内存</h3><strong id="memory">—</strong><progress id="memory-bar" aria-label="内存使用率" max="100" value="0"></progress><small id="memory-detail">等待数据</small></article>
+          <article><h3>磁盘</h3><strong id="disk">—</strong><progress id="disk-bar" aria-label="磁盘使用率" max="100" value="0"></progress><small id="disk-detail">根文件系统</small></article>
+          <article class="network-metric"><h3>网卡吞吐</h3><div><small>↓ 接收</small><strong id="network-rx">—</strong></div><div><small>↑ 发送</small><strong id="network-tx">—</strong></div><small>含局域网通信</small></article>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="trends-title">
+        <div class="section-heading trend-heading">
+          <h2 id="trends-title">资源趋势</h2>
+          <div id="ranges" class="segmented" role="group" aria-label="历史时间范围">
+            <button type="button" data-range="1h" aria-pressed="true">1 小时</button>
+            <button type="button" data-range="6h" aria-pressed="false">6 小时</button>
+            <button type="button" data-range="24h" aria-pressed="false">24 小时</button>
+            <button type="button" data-range="7d" aria-pressed="false">7 天</button>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <article class="chart-panel"><div class="chart-heading"><h3>CPU 使用率</h3><span>%</span></div><div id="chart-cpu" class="chart-mount"></div></article>
+          <article class="chart-panel"><div class="chart-heading"><h3>内存使用率</h3><span>%</span></div><div id="chart-memory" class="chart-mount"></div></article>
+          <article class="chart-panel"><div class="chart-heading"><h3>磁盘使用率</h3><span>%</span></div><div id="chart-disk" class="chart-mount"></div></article>
+          <article class="chart-panel"><div class="chart-heading"><h3>网卡吞吐</h3><span class="legend"><i></i>接收 <i class="sent"></i>发送</span></div><div id="chart-network" class="chart-mount"></div></article>
+        </div>
+        <p id="history-note" class="caption">每 15 秒刷新。聚焦图表后可用左右方向键查看历史数值。</p>
+      </section>
+      <section class="section" aria-labelledby="release-title">
+        <div class="section-heading"><h2 id="release-title">发布与备份</h2></div>
+        <div id="release-status" class="release-grid"></div>
+      </section>
+      <section class="section" aria-labelledby="directory-title">
+        <div class="section-heading"><h2 id="directory-title">服务目录</h2></div>
+        <div class="directory-grid">
+          <section class="panel" aria-labelledby="services-title">
+            <div class="panel-heading"><h3 id="services-title">公开服务</h3></div>
+            <div class="link-list">
+              <a class="link-row" href="https://app.example.com">
+                <span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></span>
+                <span class="link-info"><strong>EXAMBIA</strong><code>app.example.com</code></span><span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://platform.example.com">
+                <span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                <span class="link-info"><strong>EXAOS</strong><code>platform.example.com</code></span><span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://blog.example.com">
+                <span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg></span>
+                <span class="link-info"><strong>Blog</strong><code>blog.example.com</code></span><span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="management-title">
+            <div class="panel-heading"><h3 id="management-title">管理入口</h3><span>需要管理员登录</span></div>
+            <div class="link-list">
+              <a class="link-row" href="https://panel.homelab.example.com">
+                <span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span>
+                <span class="link-info"><strong>1Panel</strong><code>panel.homelab.example.com</code></span><span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://monitor.homelab.example.com">
+                <span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14h16M7 15l4-4 3 2 5-6"/></svg></span>
+                <span class="link-info"><strong>Grafana</strong><code>monitor.homelab.example.com</code></span><span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://kuma.homelab.example.com">
+                <span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span>
+                <span class="link-info"><strong>Uptime Kuma</strong><code>kuma.homelab.example.com</code></span><span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-row" href="https://docker.homelab.example.com">
+                <span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9M8 5.25l8 4.5"/></svg></span>
+                <span class="link-info"><strong>Portainer</strong><code>docker.homelab.example.com</code></span><span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </div>
+        <section class="panel voice-panel" aria-labelledby="voice-title">
+          <div class="voice-service">
+            <span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/></svg></span>
+            <div><h3 id="voice-title">TeamSpeak 3</h3><code data-voice-host>ts.homelab.example.com</code></div>
+          </div>
+          <div class="voice-actions"><a class="button primary" href="ts3server://ts.homelab.example.com">连接服务器 <span aria-hidden="true">↗</span></a><button id="copy" type="button">复制地址</button></div>
+          <p id="copy-result" class="copy-result" role="status"></p>
+        </section>
+      </section>
+      <footer><span>Felix HomeLab</span><a href="https://github.com/example/felix-homelab">GitHub <span aria-hidden="true">↗</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>

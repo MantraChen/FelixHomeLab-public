@@ -1,0 +1,7 @@
+[
+  {"domain":"homelab.example.com","type":"reverse-proxy","upstream":"http://127.0.0.1:3190","public":false},
+  {"domain":"status.homelab.example.com","type":"reverse-proxy","upstream":"http://127.0.0.1:3190","public":true},
+  {"domain":"panel.homelab.example.com","type":"reverse-proxy","upstream":"http://127.0.0.1:1337","public":false},
+  {"domain":"monitor.homelab.example.com","type":"reverse-proxy","upstream":"http://127.0.0.1:13000","upstreamPath":"/grafana/","public":false},
+  {"domain":"kuma.homelab.example.com","type":"reverse-proxy","upstream":"http://127.0.0.1:3001","public":false}
+]

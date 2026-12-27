@@ -1,0 +1,18 @@
+{
+  "observerId": "x99-external",
+  "observerFamilies": [4, 6],
+  "intervalMs": 60000,
+  "timeoutMs": 5000,
+  "retentionDays": 7,
+  "allowLoopback": false,
+  "targets": [
+    { "id": "exambia-home", "kind": "page", "url": "https://app.example.com/" },
+    { "id": "exambia-http", "kind": "redirect", "url": "http://app.example.com/", "expectedLocation": "https://app.example.com/" },
+    { "id": "exambia-status-redirect", "kind": "redirect", "url": "https://app.example.com/status", "expectedLocation": "https://status.app.example.com/" },
+    { "id": "exambia-status", "kind": "status", "url": "https://status.app.example.com/api/status" },
+    { "id": "blog-home", "kind": "page", "url": "https://blog.example.com/" },
+    { "id": "blog-http", "kind": "redirect", "url": "http://blog.example.com/", "expectedLocation": "https://blog.example.com/" },
+    { "id": "homelab-status", "kind": "page", "url": "https://status.homelab.example.com/" },
+    { "id": "homelab-http", "kind": "redirect", "url": "http://status.homelab.example.com/", "expectedLocation": "https://status.homelab.example.com/" }
+  ]
+}

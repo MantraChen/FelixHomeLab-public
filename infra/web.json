@@ -1,0 +1,9 @@
+{
+  "name": "felix_web",
+  "node": 0,
+  "nodeName": "EXAMPLE_NODE",
+  "host": "frp.example.com",
+  "type": "tcp",
+  "localIp": "127.0.0.1",
+  "localPort": 443
+}

@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 30s
+  scrape_timeout: 8s
+  evaluation_interval: 30s
+
+storage:
+  tsdb:
+    retention:
+      time: 15d
+      size: 2GB
+
+scrape_configs:
+  - job_name: x99
+    static_configs:
+      - targets: [127.0.0.1:19100]
+        labels:
+          instance: X99
+  - job_name: prometheus
+    static_configs:
+      - targets: [127.0.0.1:19090]

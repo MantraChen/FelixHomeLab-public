@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <meta name="description" content="Felix HomeLab 服务可用性、故障进展和维护公告。">
+  <title>运行状态 · Felix HomeLab</title>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <script type="module" src="/status.js?v=5"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="status-header"><div class="status-shell"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true">F</span>Felix HomeLab</a></div></header>
+  <main id="main" class="status-shell status-page">
+    <div class="page-heading">
+      <h1>运行状态</h1>
+    </div>
+    <section id="summary" class="status-summary" aria-labelledby="connection">
+      <div class="status-summary-main" role="status">
+        <span class="status-indicator" aria-hidden="true"></span>
+        <div>
+          <h2 id="connection">正在检查服务</h2>
+          <p id="summary-detail">正在读取最新监控数据。</p>
+        </div>
+      </div>
+      <div class="status-refresh">
+        <div>最近更新 <time id="last-updated" aria-label="暂无更新">—</time></div>
+        <span>每 15 秒自动刷新</span>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="availability-title">
+      <div class="section-heading"><h2 id="availability-title">服务可用性</h2><span>最近 40 次检查 · 24 小时可用率</span></div>
+      <div id="services" class="service-list"><p class="placeholder">正在读取监控数据…</p></div>
+    </section>
+    <div class="section">
+      <p id="notice-summary" class="notice-summary" role="status">正在读取故障与维护公告…</p>
+      <div id="notice-grid" class="notice-grid" hidden>
+        <section id="incident-panel" class="panel" aria-labelledby="incident-title" hidden>
+          <div class="panel-heading"><h2 id="incident-title">故障进展</h2></div>
+          <div id="incidents"></div>
+        </section>
+        <section id="maintenance-panel" class="panel" aria-labelledby="maintenance-title" hidden>
+          <div class="panel-heading"><h2 id="maintenance-title">维护公告</h2></div>
+          <div id="maintenance"></div>
+        </section>
+      </div>
+    </div>
+    <footer><span>Felix HomeLab</span><a href="https://status.app.example.com">EXAMBIA 产品状态 <span aria-hidden="true">↗</span></a></footer>
+  </main>
+</body>
+</html>

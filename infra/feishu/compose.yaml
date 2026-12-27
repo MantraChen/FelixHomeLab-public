@@ -1,0 +1,22 @@
+name: felix-feishu-ops
+
+services:
+  feishu-ops:
+    image: ${FEISHU_OPS_IMAGE:?Set the tested Feishu ops image tag}
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    read_only: true
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 256m
+    env_file:
+      - path: ${FEISHU_OPS_ENV:?Set the protected Feishu environment file}
+        format: raw
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"

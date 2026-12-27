@@ -1,0 +1,12 @@
+[Unit]
+Description=Create and verify the encrypted X99 production backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+UMask=0077
+Environment=BACKUP_USER=homelab
+Environment=BACKUP_HOME=/opt/homelab
+ExecStart=/usr/bin/bash -o pipefail -c '/usr/bin/python3 -I /usr/local/libexec/x99-backup/collect-x99-production.py | /usr/sbin/runuser -u "$BACKUP_USER" -- /usr/bin/flock --nonblock "$BACKUP_HOME/.local/state/x99-precutover.lock" /usr/bin/python3 -I "$BACKUP_HOME/.local/libexec/x99-backups/backup-x99-sqlite.py" checkpoint-with-production'
+TimeoutStartSec=45min

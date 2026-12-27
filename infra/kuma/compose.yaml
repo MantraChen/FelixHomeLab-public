@@ -1,0 +1,36 @@
+name: felix-kuma
+
+services:
+  kuma:
+    image: ${KUMA_IMAGE:?Set the tested local image tag}
+    pull_policy: never
+    network_mode: host
+    init: true
+    user: "${KUMA_UID:?Set the non-root data directory owner UID}:${KUMA_GID:?Set the data directory owner GID}"
+    restart: unless-stopped
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    environment:
+      DATA_DIR: /data
+      UPTIME_KUMA_DB_TYPE: sqlite
+      UPTIME_KUMA_HOST: 127.0.0.1
+      UPTIME_KUMA_PORT: "${KUMA_PORT:?Set a loopback application port}"
+    volumes:
+      - type: bind
+        source: ${KUMA_DATA_DIR:?Set the existing or isolated data directory}
+        target: /data
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + process.env.UPTIME_KUMA_PORT + '/').then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 20s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

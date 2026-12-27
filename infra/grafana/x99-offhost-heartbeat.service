@@ -1,0 +1,19 @@
+[Unit]
+Description=Report X99 liveness to its independent hosted heartbeat receiver
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/x99-observability/heartbeat-url
+
+[Service]
+Type=oneshot
+DynamicUser=true
+LoadCredential=ping-url:/etc/x99-observability/heartbeat-url
+ExecStart=/usr/local/bin/node /usr/local/libexec/x99-observability/scripts/send-x99-heartbeat.mjs
+TimeoutStartSec=15s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

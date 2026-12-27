@@ -1,0 +1,23 @@
+[Unit]
+Description=Sample X99 host and Docker health for the Feishu operations bot
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/x99-backup/feishu-alert.json
+
+[Service]
+Type=oneshot
+UMask=0077
+StateDirectory=x99-host-alerts
+StateDirectoryMode=0700
+LoadCredential=feishu-alert.json:/etc/x99-backup/feishu-alert.json
+Environment=FELIX_FEISHU_ALERT_CONFIG=%d/feishu-alert.json
+ExecStart=/usr/local/bin/node /usr/local/libexec/x99-host-alerts/scripts/watch-x99-health.mjs
+TimeoutStartSec=45s
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindReadOnlyPaths=-/opt/homelab/shared/kuma:/run/x99-kuma-alerts
+BindReadOnlyPaths=-/var/lib/homelab/backups:/run/x99-backup-receipts
+PrivateTmp=true
+PrivateDevices=true

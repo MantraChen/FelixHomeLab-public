@@ -1,0 +1,13 @@
+{
+  "observerId": "x99-exaos-external",
+  "observerFamilies": [4, 6],
+  "intervalMs": 60000,
+  "timeoutMs": 6000,
+  "retentionDays": 7,
+  "allowLoopback": false,
+  "targets": [
+    { "requiredFamilies": [4, 6], "id": "exaos-health", "kind": "page", "url": "https://platform.example.com/health" },
+    { "requiredFamilies": [4, 6], "id": "exaos-http", "kind": "redirect", "url": "http://platform.example.com/health", "expectedLocation": "https://platform.example.com/health" },
+    { "requiredFamilies": [4, 6], "id": "exaos-www", "kind": "redirect", "url": "https://www.platform.example.com/health", "expectedLocation": "https://platform.example.com/health" }
+  ]
+}

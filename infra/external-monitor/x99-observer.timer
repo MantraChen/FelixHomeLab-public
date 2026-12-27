@@ -1,0 +1,9 @@
+[Unit]
+Description=Sample X99 public ingress each minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

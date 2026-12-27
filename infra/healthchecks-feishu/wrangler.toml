@@ -1,0 +1,16 @@
+name = "heartbeat-relay"
+main = "worker.mjs"
+compatibility_date = "2026-11-26"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "HEARTBEAT"
+class_name = "HeartbeatRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["HeartbeatRelay"]

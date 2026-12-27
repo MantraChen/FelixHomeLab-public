@@ -1,0 +1,35 @@
+name: felix-teamspeak
+
+services:
+  teamspeak:
+    image: teamspeak:3.13.9@sha256:88335936d0969ffb7182c292f72319167db3722770a8db0c175b4e6fb8bc03ad
+    network_mode: host
+    init: true
+    user: "${TS3_UID:?Set the existing non-root data owner UID}:${TS3_GID:?Set the existing data owner GID}"
+    working_dir: /var/ts3server
+    entrypoint: ["/bin/sh", "/run/felix/start.sh"]
+    restart: unless-stopped
+    stop_grace_period: 45s
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,nosuid,nodev,noexec
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    volumes:
+      - type: bind
+        source: ${TS3_DATA_DIR:?Set the existing or isolated TeamSpeak data directory}
+        target: /var/ts3server
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./start.sh
+        target: /run/felix/start.sh
+        read_only: true
+        bind:
+          create_host_path: false
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

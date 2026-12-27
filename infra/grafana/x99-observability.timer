@@ -1,0 +1,10 @@
+[Unit]
+Description=Collect X99 service, storage and backup metrics each minute
+
+[Timer]
+OnBootSec=40s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

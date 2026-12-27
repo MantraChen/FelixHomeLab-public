@@ -1,0 +1,20 @@
+{
+  "node": {
+    "version": "24.22.2",
+    "url": "https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-x64.tar.xz",
+    "sha256": "48cc0e21e048790e54c0cf5749c2725005313d652651c40b7a21feb9697aaf75"
+  },
+  "teamspeak": {
+    "version": "3.13.9",
+    "url": "https://files.teamspeak-services.com/releases/server/3.13.9/teamspeak3-server_linux_amd64-3.13.9.tar.bz2",
+    "sha256": "35049b080d23b001d32079eff0be1404f2d9784fbc7457887422ec134c095d5a"
+  },
+  "kuma": {
+    "version": "2.5.9",
+    "runtimeDirectory": "uptime-kuma-2.5.9-security-20261111",
+    "dependencyProfile": "patches/kuma",
+    "commit": "df601c58d9205562f34cfe5ef35264b341019d19",
+    "distUrl": "https://github.com/louislam/uptime-kuma/releases/download/2.5.9/dist.tar.gz",
+    "distSha256": "f979084bbc74dc80a142d91d09b807f0a4ed52c06830c0e44c36adc9e77c064b"
+  }
+}

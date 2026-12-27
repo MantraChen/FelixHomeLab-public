@@ -1,0 +1,21 @@
+[Unit]
+Description=Sample read-only X99 metrics and publish verified Grafana release annotations
+After=docker.service
+
+[Service]
+Type=oneshot
+UMask=0022
+Environment=X99_SMART_DEVICES=sda
+EnvironmentFile=-/etc/x99-observability/collector.env
+ExecStart=/usr/local/bin/node /usr/local/libexec/x99-observability/scripts/collect-x99-observability.mjs
+TimeoutStartSec=45s
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectControlGroups=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/x99-observability/metrics
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost

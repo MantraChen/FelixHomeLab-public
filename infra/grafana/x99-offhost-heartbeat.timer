@@ -1,0 +1,11 @@
+[Unit]
+Description=Report X99 liveness to the hosted receiver once per minute
+ConditionPathExists=/etc/x99-observability/heartbeat-url
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

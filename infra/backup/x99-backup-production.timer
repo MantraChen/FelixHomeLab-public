@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up X99 daily at 02:17 Beijing time
+
+[Timer]
+OnCalendar=*-*-* 02:17:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

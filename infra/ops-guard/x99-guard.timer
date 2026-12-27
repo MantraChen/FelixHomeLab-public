@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh X99 diagnostics in memory
+
+[Timer]
+OnStartupSec=90
+OnUnitInactiveSec=2min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

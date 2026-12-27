@@ -1,0 +1,128 @@
+{
+  "uid": "x99-host",
+  "title": "X99 主机与存储",
+  "tags": [
+    "X99"
+  ],
+  "editable": false,
+  "timezone": "Asia/Shanghai",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "1m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "CPU 使用率",
+      "description": "各核心归一化，含 I/O 等待。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":0,"y":0,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"percent","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[$__rate_interval])))","legendFormat":"CPU","range":true}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "内存使用率",
+      "description": "按 MemAvailable 计算计入可回收缓存。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":12,"y":0,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"percent","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)","legendFormat":"内存","range":true}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "根分区剩余空间",
+      "description": "应用可分配的空间，包含实际保留块的影响。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":0,"y":8,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"bytes","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"node_filesystem_avail_bytes{mountpoint=\"/\"}","legendFormat":"可用","range":true}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "根分区增长趋势",
+      "description": "用过去 48 小时估计未来 24 小时的剩余空间。采集未满 24 小时时只显示实测。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":12,"y":8,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"bytes","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"node_filesystem_avail_bytes{mountpoint=\"/\"}","legendFormat":"实测","range":true},
+        {"refId":"B","expr":"clamp_min(predict_linear(node_filesystem_avail_bytes{mountpoint=\"/\"}[48h], 86400), 0) and (count_over_time(node_filesystem_avail_bytes{mountpoint=\"/\"}[48h]) >= 2880)","legendFormat":"24 小时后","range":true}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "磁盘平均 I/O 延迟",
+      "description": "按实际 I/O 完成次数分别计算读写平均耗时。空闲时没有延迟样本。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":0,"y":16,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"s","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"rate(node_disk_read_time_seconds_total{device!~\"loop.*|ram.*|zram.*|fd.*\"}[$__rate_interval]) / (rate(node_disk_reads_completed_total{device!~\"loop.*|ram.*|zram.*|fd.*\"}[$__rate_interval]) > 0)","legendFormat":"{{device}} 读","range":true},
+        {"refId":"B","expr":"rate(node_disk_write_time_seconds_total{device!~\"loop.*|ram.*|zram.*|fd.*\"}[$__rate_interval]) / (rate(node_disk_writes_completed_total{device!~\"loop.*|ram.*|zram.*|fd.*\"}[$__rate_interval]) > 0)","legendFormat":"{{device}} 写","range":true}
+      ]
+    },
+    {
+      "id": 6,
+      "title": "网卡丢包",
+      "description": "从物理网卡计数计算每秒丢包数。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":12,"y":16,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"pps","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"rate(node_network_receive_drop_total[$__rate_interval])","legendFormat":"{{device}} 接收","range":true},
+        {"refId":"B","expr":"rate(node_network_transmit_drop_total[$__rate_interval])","legendFormat":"{{device}} 发送","range":true}
+      ]
+    },
+    {
+      "id": 7,
+      "title": "硬盘温度",
+      "description": "来自 smartctl。待机或不可读时会留下采样空白。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":0,"y":24,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"celsius","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"x99_disk_temperature_celsius","legendFormat":"{{device}}","range":true}
+      ]
+    },
+    {
+      "id": 8,
+      "title": "SMART 健康状态",
+      "description": "1 表示通过，0 表示磁盘报告未通过。设备待机或无法读取时留空。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":12,"y":24,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"none","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"x99_disk_smart_health_passed","legendFormat":"{{device}}","range":true}
+      ]
+    }
+  ]
+}

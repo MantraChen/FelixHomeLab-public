@@ -1,0 +1,107 @@
+{
+  "uid": "x99-services",
+  "title": "X99 服务与发布",
+  "tags": [
+    "X99"
+  ],
+  "editable": false,
+  "timezone": "Asia/Shanghai",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "1m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "annotations": {
+    "list": [
+      {
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "iconColor": "#a89cff",
+        "name": "已验证发布",
+        "type": "tags",
+        "target": {
+          "type": "tags",
+          "tags": [
+            "x99-release"
+          ],
+          "limit": 200,
+          "matchAny": false
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "站点延迟",
+      "description": "读取 Uptime Kuma 近期已完成的探测采样。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":0,"y":0,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"ms","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"x99_site_probe_duration_seconds * 1000","legendFormat":"{{service}}","range":true}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "关键容器重启",
+      "description": "Docker 最近一次采样的当前容器累计重启数，重建容器后计数归零。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":12,"y":0,"w":12,"h":8},
+      "fieldConfig": {"defaults":{"unit":"short","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"x99_container_restarts_total","legendFormat":"{{target}}","range":true}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "备份验证节点",
+      "description": "依次反映真实归档校验、Windows 回执和隔离恢复结果。",
+      "type": "stat",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":0,"y":8,"w":12,"h":5},
+      "fieldConfig": {"defaults":{"unit":"dateTimeAsIso","noValue":"暂无样本"},"overrides":[]},
+      "options": {"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"none","graphMode":"none","textMode":"value_and_name"},
+      "targets": [
+        {"refId":"A","expr":"1000 * x99_backup_verified_timestamp_seconds{stage=\"archive\"}","legendFormat":"X99 已归档","instant":true,"range":false},
+        {"refId":"B","expr":"1000 * x99_backup_verified_timestamp_seconds{stage=\"windows\"}","legendFormat":"Windows 已接收","instant":true,"range":false},
+        {"refId":"C","expr":"1000 * x99_backup_verified_timestamp_seconds{stage=\"restore\"}","legendFormat":"隔离恢复通过","instant":true,"range":false}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "最近已验证发布",
+      "description": "根据健康校验通过后写入的私有发布回执。",
+      "type": "stat",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":12,"y":8,"w":12,"h":5},
+      "fieldConfig": {"defaults":{"unit":"dateTimeAsIso","noValue":"暂无样本"},"overrides":[]},
+      "options": {"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"none","graphMode":"none","textMode":"value_and_name"},
+      "targets": [
+        {"refId":"A","expr":"1000 * x99_release_verified_timestamp_seconds","legendFormat":"{{service}}","instant":true,"range":false}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "采集来源状态",
+      "description": "1 表示读到来源，0 表示采集失败。",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"x99-prometheus"},
+      "gridPos": {"x":0,"y":16,"w":24,"h":8},
+      "fieldConfig": {"defaults":{"unit":"none","noValue":"暂无样本","custom":{"lineWidth":2,"fillOpacity":12,"spanNulls":false}},"overrides":[]},
+      "options": {"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}},
+      "targets": [
+        {"refId":"A","expr":"x99_metrics_source_available and on() (time() - x99_metrics_collected_timestamp_seconds < 150)","legendFormat":"{{source}}","range":true}
+      ]
+    }
+  ]
+}

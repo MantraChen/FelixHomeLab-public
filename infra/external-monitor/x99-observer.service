@@ -1,0 +1,19 @@
+[Unit]
+Description=X99 public ingress observation
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=x99-observer
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/x99-observer/exambia
+ExecStart=/usr/bin/node /opt/x99-observer/homelab/scripts/observe-x99-once.mjs /opt/x99-observer/exambia/dist/server/external-monitor-cli.js
+TimeoutStartSec=58s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes

@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: X99
+    type: file
+    folder: X99
+    folderUid: x99-operations
+    allowUiUpdates: false
+    disableDeletion: true
+    options:
+      path: /opt/x99-dashboards

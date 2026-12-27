@@ -1,0 +1,9 @@
+{
+  "name": "felix_ts3",
+  "node": 0,
+  "nodeName": "EXAMPLE_NODE",
+  "host": "frp.example.com",
+  "type": "udp",
+  "localIp": "127.0.0.1",
+  "localPort": 9987
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=X99 kernel and storage diagnostics
+StartLimitIntervalSec=90
+StartLimitBurst=2
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B %h/.local/libexec/x99-guard/guard.py
+UMask=0077
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX
+TimeoutStartSec=45
+Restart=on-failure
+RestartSec=15
+MemoryMax=96M
+Nice=15

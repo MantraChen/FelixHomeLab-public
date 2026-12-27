@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+set -euo pipefail
+backup_user="${BACKUP_USER:-$USER}"
+backup_home="${BACKUP_HOME:-$HOME}"
+candidate="$backup_home/.local/libexec/x99-backups/production-candidate"
+if [[ ${1-} == 1 ]]; then
+    exec /usr/bin/bash "$candidate/enable-x99-production-backup.sh" "$(<"$candidate/offsite-verified-stamp")"
+fi
+sudo /usr/bin/systemd-run --unit=x99-backup-production-rehearsal --description="X99 first full production backup" --collect --property=Type=exec --property=RuntimeMaxSec=45min /usr/bin/bash -o pipefail -c "
+  /usr/bin/python3 -I '$candidate/collect-x99-production.py' |
+  /usr/sbin/runuser -u '$backup_user' -- /usr/bin/flock --nonblock '$backup_home/.local/state/x99-precutover.lock' /usr/bin/python3 -I '$candidate/backup-x99-sqlite.py' checkpoint-with-production
+"

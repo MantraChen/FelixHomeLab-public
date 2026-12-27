@@ -1,0 +1,44 @@
+- name: Provision the diagnostic extension only
+  hosts: x99
+  gather_facts: false
+  become: false
+  tasks:
+    - name: Require a user session and the existing host layout
+      ansible.builtin.shell: |
+        test "$(id -u)" != 0 && test -r /sys/fs/ext4/sda2/errors_count &&
+        test -r /var/lib/x99-observability/metrics/x99.prom &&
+        systemctl --user show-environment >/dev/null
+      changed_when: false
+      check_mode: false
+    - name: Create private extension directory
+      ansible.builtin.file:
+        path: ~/.local/libexec/x99-guard
+        state: directory
+        mode: '0700'
+    - name: Install sampler
+      ansible.builtin.copy:
+        src: guard.py
+        dest: ~/.local/libexec/x99-guard/guard.py
+        mode: '0600'
+    - name: Install user units
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "~/.config/systemd/user/{{ item }}"
+        mode: '0600'
+      loop: [x99-guard.timer, x99-guard.service]
+      notify: Refresh guard
+    - name: Enable guard timer
+      ansible.builtin.systemd_service:
+        scope: user
+        name: x99-guard.timer
+        daemon_reload: true
+        enabled: true
+        state: started
+      when: not ansible_check_mode
+  handlers:
+    - name: Refresh guard
+      ansible.builtin.systemd_service:
+        scope: user
+        name: x99-guard.timer
+        daemon_reload: true
+        state: restarted

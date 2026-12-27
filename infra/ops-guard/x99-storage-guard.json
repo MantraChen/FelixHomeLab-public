@@ -1,0 +1,485 @@
+{
+  "uid": "x99-storage-guard",
+  "title": "X99 存储与内核",
+  "timezone": "Asia/Shanghai",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "1m",
+  "editable": false,
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "待处理扇区",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_pending",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": true,
+          "range": false,
+          "legendFormat": "待处理扇区"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "离线不可纠正扇区",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_uncorrectable",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": true,
+          "range": false,
+          "legendFormat": "离线不可纠正扇区"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "宿主机根分区只读",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_readonly",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": true,
+          "range": false,
+          "legendFormat": "宿主机根分区只读"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Inode 使用率 (%)",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_inode_percent",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": true,
+          "range": false,
+          "legendFormat": "Inode 使用率 (%)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "本次启动 I/O 错误记录",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_io",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": true,
+          "range": false,
+          "legendFormat": "本次启动 I/O 错误记录"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "本次启动 EXT4 错误记录",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_ext4",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": true,
+          "range": false,
+          "legendFormat": "本次启动 EXT4 错误记录"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "内存耗尽记录",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_oom",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": true,
+          "range": false,
+          "legendFormat": "内存耗尽记录"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "采样距今 (秒)",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 360
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - x99_guard_sample_timestamp_seconds",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": true,
+          "range": false,
+          "legendFormat": "采样距今 (秒)"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "平均磁盘等待 (ms)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 100
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_await_ms",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": false,
+          "range": true,
+          "legendFormat": "平均磁盘等待 (ms)"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "待发送告警",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "x99-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "暂无数据",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "x99_guard_notification_pending",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "x99-prometheus"
+          },
+          "instant": false,
+          "range": true,
+          "legendFormat": "待发送告警"
+        }
+      ]
+    }
+  ]
+}

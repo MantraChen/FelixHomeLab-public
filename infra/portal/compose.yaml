@@ -1,0 +1,58 @@
+name: felix-portal
+
+services:
+  portal:
+    image: ${PORTAL_IMAGE:?Set the tested local portal image tag}
+    pull_policy: never
+    network_mode: host
+    init: true
+    user: "${PORTAL_UID:?Set the non-root data owner UID}:${PORTAL_GID:?Set the data owner GID}"
+    restart: unless-stopped
+    stop_grace_period: 30s
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    environment:
+      HOST: 127.0.0.1
+      PORT: "${PORTAL_BIND_PORT:?Set the portal loopback port}"
+      DATA_DIR: /data
+      KUMA_ORIGIN: http://127.0.0.1:3001
+      PORTAL_HOST: "${PORTAL_HOST:-homelab.example.com}"
+      STATUS_HOST: "${STATUS_HOST:-status.homelab.example.com}"
+      NETWORK_INTERFACE: "${PORTAL_NETWORK_INTERFACE:-eth0}"
+      METRICS_PROC_DIR: /run/host-metrics
+      METRICS_DISK_PATH: /data
+      OPS_METADATA_FILE: /data/ops-metadata.json
+    env_file:
+      - path: ${PORTAL_ACCESS_ENV:?Set the existing private Access environment file}
+        format: raw
+    volumes:
+      - type: bind
+        source: ${PORTAL_DATA_DIR:?Set the existing or isolated portal data directory}
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /proc/stat
+        target: /run/host-metrics/stat
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /proc/meminfo
+        target: /run/host-metrics/meminfo
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/health').then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 20s
+      timeout: 5s
+      retries: 4
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

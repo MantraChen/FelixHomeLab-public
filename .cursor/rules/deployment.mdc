@@ -1,0 +1,14 @@
+---
+description: Felix HomeLab changes, deployments and secrets
+alwaysApply: true
+---
+
+- Use a new feature/fix branch for changes; create a PR, run relevant checks,
+  merge into main, deploy the merged commit, and delete the merged branch.
+- Do not commit directly to main or deploy unmerged work.
+- Never commit runtime data, passwords, tokens, TS3 privilege keys, private keys,
+  or generated administrator credentials. Use private files outside the checkout.
+- Preserve existing x99 services, database contents and 1Panel configuration.
+- Public resource endpoints expose aggregate read-only metrics only. Never
+  expose management APIs, process lists, internal addresses or credentials.
+- Announcements and notifications to other people require an explicit request.

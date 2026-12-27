@@ -1,0 +1,13 @@
+apiVersion: 1
+
+datasources:
+  - name: X99 Prometheus
+    uid: x99-prometheus
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:19090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 30s
+      prometheusType: Prometheus

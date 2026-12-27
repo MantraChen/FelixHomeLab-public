@@ -1,0 +1,18 @@
+[Unit]
+Description=Deliver the X99 backup notification (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+StateDirectory=x99-backup-alert
+StateDirectoryMode=0700
+LoadCredential=feishu-alert.json:/etc/x99-backup/feishu-alert.json
+Environment=FELIX_FEISHU_ALERT_CONFIG=%d/feishu-alert.json
+ExecStart=/usr/bin/flock --timeout 30 ${STATE_DIRECTORY}/dispatch.lock /usr/local/bin/node /usr/local/libexec/x99-backup/alerts/notify-backup.mjs %i
+TimeoutStartSec=45
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
